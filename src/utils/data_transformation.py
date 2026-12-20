@@ -1,4 +1,5 @@
 from typing import Literal
+from datetime import datetime
 
 
 def get_currency_type(object: dict, attribute_name: str):
@@ -87,5 +88,26 @@ def convert_currency(
     # "", None
 
 
-def parse_date_string(date_string:str):
-    pass
+def parse_date_string(date_string:str)->datetime:
+    # pass
+    # try:
+    mask = ""
+    if "T" in date_string:
+        mask =  "%Y-%m-%dT%H:%M:%SZ"
+    elif "/" in date_string:
+        mask = "%m/%d/%Y"
+    elif "," in date_string:
+        mask = "%B %d, %Y"        
+    elif " " in date_string:
+        mask = "%d %b %Y"
+    elif "-" in date_string:
+            mask = "%Y-%m-%d"
+    try:        
+        return datetime.strptime(date_string,mask)
+    except ValueError as e:
+        print(e)
+        try:
+            return datetime.strptime(date_string,"%m-%d-%Y")
+        except ValueError as e:
+            print(e)
+            return datetime.strptime(date_string,"%d-%m-%Y")

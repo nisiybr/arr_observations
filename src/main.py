@@ -2,6 +2,7 @@ from src.utils.data_transformation import (
     convert_currency,
     get_clean_money_value,
     get_currency_type,
+    parse_date_string,
 )
 from src.utils.file_handler import read_csv
 
@@ -26,9 +27,13 @@ if __name__ == "__main__":
         row["revenue"] = row["revenue_in_usd"]
         row["conversion_rate_to_usd"] = conversion_rate_to_usd
 
-        print(row['published_date'])
+        row['original_published_date'] = row['published_date']
+        row['published_date'] = parse_date_string(row['original_published_date'])
 
-    
+
+        # print(row["original_currency"],row['original_published_date'],row['published_date'])
+
+    print(result)
 
     # print(row['revenue'], get_currency_type(row,'revenue'), sep=" ... ")
     # print(get_clean_money_value("$57,950.0M - $64050.0M")[0])
