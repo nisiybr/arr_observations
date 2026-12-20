@@ -89,8 +89,6 @@ def convert_currency(
 
 
 def parse_date_string(date_string: str) -> datetime:
-    # pass
-    # try:
     mask = ""
     if "T" in date_string:
         mask = "%Y-%m-%dT%H:%M:%SZ"
@@ -105,9 +103,67 @@ def parse_date_string(date_string: str) -> datetime:
     try:
         return datetime.strptime(date_string, mask)
     except ValueError as e:
-        print(e)
+        # print(e)
         try:
             return datetime.strptime(date_string, "%m-%d-%Y")
         except ValueError as e:
-            print(e)
+            # print(e)
             return datetime.strptime(date_string, "%d-%m-%Y")
+
+
+def summarize_category(
+    category_name: str,
+) -> Literal[
+    "FINTECH",
+    "SOFTWARE",
+    "DATA",
+    "AI_ML",
+    "SECURITY",
+    "CLOUD",
+]:  
+
+    category_name = category_name.upper().strip()
+    categories = {
+        "ARTIFICIAL INTELLIGENCE": "AI_ML",
+        "AI & ML": "AI_ML",
+        "AI/ML": "AI_ML",
+        "MACHINE LEARNING": "AI_ML",
+        "CLOUD COMPUTING": "CLOUD",
+        "CLOUD": "CLOUD",
+        "CLOUD SERVICES": "CLOUD",
+        "ANALYTICS": "DATA",
+        "BIG DATA": "DATA",
+        "DATA ANALYTICS": "DATA",
+        "FINANCIAL TECHNOLOGY": "FINTECH",
+        "FINTECH": "FINTECH",
+        "FINANCE": "FINTECH",
+        "SECURITY": "SECURITY",
+        "INFOSEC": "SECURITY",
+        "CYBERSECURITY": "SECURITY",
+        "SOFTWARE": "SOFTWARE",
+        "ENTERPRISE SOFTWARE": "SOFTWARE",
+        "SAAS": "SOFTWARE",
+    }
+    try:
+        return categories[category_name]
+    except Exception as e:
+        print(e)
+        return
+    
+    
+    
+    
+def explode_json(json_dict:dict):    
+
+    rows = []
+    for key, value in json_dict.items():
+        value["company_name"] = key
+        rows.append(value)
+
+    return rows
+        
+
+    
+        
+    
+    

@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime
 
-from src.utils.data_transformation import parse_date_string
+from src.utils.data_transformation import parse_date_string, summarize_category,explode_json
 
 
 class TestTransformations(unittest.TestCase):
@@ -51,6 +51,57 @@ class TestTransformations(unittest.TestCase):
         self.assertEqual(parse_date_string("17-09-2024"), datetime(2024, 9, 17, 0, 0, 0))
         self.assertEqual(parse_date_string("01-05-2024"), datetime(2024, 1, 5, 0, 0, 0))
         self.assertEqual(parse_date_string("27-02-2020"), datetime(2020, 2, 27, 0, 0, 0))
+
+    def test_summarize_category(self):
+        self.assertEqual(summarize_category("Financial Technology"), "FINTECH")
+        self.assertEqual(summarize_category("Software"), "SOFTWARE")
+        self.assertEqual(summarize_category("Analytics"), "DATA")
+        self.assertEqual(summarize_category("Artificial Intelligence"), "AI_ML")
+        self.assertEqual(summarize_category("FinTech"), "FINTECH")
+        self.assertEqual(summarize_category("Security"), "SECURITY")
+        self.assertEqual(summarize_category("AI & ML"), "AI_ML")
+        self.assertEqual(summarize_category("Finance"), "FINTECH")
+        self.assertEqual(summarize_category("AI/ML"), "AI_ML")
+        self.assertEqual(summarize_category("Cloud Computing"), "CLOUD")
+        self.assertEqual(summarize_category("Enterprise Software"), "SOFTWARE")
+        self.assertEqual(summarize_category("Big Data"), "DATA")
+        self.assertEqual(summarize_category("Data Analytics"), "DATA")
+        self.assertEqual(summarize_category("SaaS"), "SOFTWARE")
+        self.assertEqual(summarize_category("Cloud"), "CLOUD")
+        self.assertEqual(summarize_category("InfoSec"), "SECURITY")
+        self.assertEqual(summarize_category("Machine Learning"), "AI_ML")
+        self.assertEqual(summarize_category("Cloud Services"), "CLOUD")
+        self.assertEqual(summarize_category("Cybersecurity"), "SECURITY")
+
+    def test_explode_json(self):
+        json = { "OpenAI": { "founded_year": 2006, "headquarters": "Austin, TX", "employee_count": 12793, "industry": "Data Analytics", "is_public": False, "stock_ticker": "OPEN" }, "Anthropic": { "founded_year": 2006, "headquarters": "San Francisco, CA", "employee_count": 43747, "industry": "FinTech", "is_public": False, "stock_ticker": None } }
+        self.assertDictEqual(
+            explode_json(json)[0], 
+                {
+                    "company_name": "OpenAI",
+                    "founded_year": 2006,
+                    "headquarters": "Austin, TX",
+                    "employee_count": 12793,
+                    "industry": "Data Analytics",
+                    "is_public": False,
+                    "stock_ticker": "OPEN"
+                }    
+        )
+        self.assertDictEqual(
+            explode_json(json)[1], 
+                {
+                    "company_name": "Anthropic",
+                    "founded_year": 2006,
+                    "headquarters": "San Francisco, CA",
+                    "employee_count": 43747,
+                    "industry": "FinTech",
+                    "is_public": False,
+                    "stock_ticker": None
+                }    
+        )        
+        
+
+
 
 
 if __name__ == "__main__":
