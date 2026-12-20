@@ -3,13 +3,14 @@ from src.utils.data_transformation import (
     get_clean_money_value,
     get_currency_type,
     parse_date_string,
+    summarize_category,
 )
 from src.utils.file_handler import read_csv
 
 if __name__ == "__main__":
-    path = "E:\\Git\\yipitdata\\assets\\landing\\tech_news.csv"
+    news_path = "E:\\Git\\yipitdata\\assets\\landing\\tech_news.csv"
 
-    result = read_csv(path)
+    result = read_csv(news_path)
 
     for row in result:
         revenue_cleaned, is_range_mid_point = get_clean_money_value(row["revenue"])
@@ -30,10 +31,16 @@ if __name__ == "__main__":
         row['original_published_date'] = row['published_date']
         row['published_date'] = parse_date_string(row['original_published_date'])
 
+        row['original_category'] = row['category']
+        row['category'] = summarize_category(row['original_category'])
 
-        # print(row["original_currency"],row['original_published_date'],row['published_date'])
 
-    print(result)
+        print(row['category'], row['original_category'], sep="...")
+
+
+
+
+    # print(result)
 
     # print(row['revenue'], get_currency_type(row,'revenue'), sep=" ... ")
     # print(get_clean_money_value("$57,950.0M - $64050.0M")[0])
