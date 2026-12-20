@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Literal
 from src.utils.file_handler import check_path_exists, write_csv
 
+
 def get_currency_type(object: dict, attribute_name: str):
 
     if "USD" in object[attribute_name] or "$" in object[attribute_name]:
@@ -14,6 +15,15 @@ def get_currency_type(object: dict, attribute_name: str):
         return "EUR"
     else:
         return "NOT REGISTERED"
+
+
+def cast_string_to_integer(field: str):
+
+    try:
+        return int(field.replace(".0", ""))
+    except Exception as e:
+        print(f"Erro ao tentar converter para inteiro: {e}")
+        return None
 
 
 def get_multiplier(money_string: str):
@@ -110,6 +120,7 @@ def parse_date_string(date_string: str) -> datetime:
             # print(e)
             return datetime.strptime(date_string, "%d-%m-%Y")
 
+
 def summarize_category(
     category_name: str,
 ) -> Literal[
@@ -162,6 +173,8 @@ def explode_json(json_dict: dict):
 
 def get_company_size(employee_count):
 
+    employee_count = cast_string_to_integer(employee_count)
+
     if employee_count < 0:
         raise ValueError("employee_count cannot be negative")
 
@@ -174,7 +187,8 @@ def get_company_size(employee_count):
 
     return company_size
 
-def get_company_name_from_aliases(company_name:str):
+
+def get_company_name_from_aliases(company_name: str):
     try:
         company_aliases = {
             "THE BORING COMPANY / SPACEX": "SPACEX",
@@ -192,29 +206,56 @@ def get_company_name_from_aliases(company_name:str):
         print(f"{__name__}: Value {e} not found in aliases")
         return company_name
 
+
 def get_company_age_at_published_date(year_founded: int, published_year: int) -> int:
     if year_founded and published_year:
         return int(int(published_year) - int(year_founded))
     else:
-        return 
+        return
 
-def process_dimension(path,data,columns,remmaped_columns,sk,overwrite=False):
-    
-    if not(check_path_exists(path)) or overwrite:
+
+def process_dimension(path, data, columns, remmaped_columns, sk, overwrite=False):
+    print(f"path: {path}")
+    print(f"columns: {columns}")
+    print(f"remmaped_columns: {remmaped_columns}")
+    print(f"sk: {sk}")
+    print(f"overwrite: {overwrite}")
+
+    if not (check_path_exists(path)) or overwrite:
         print("Create")
-        
+
         gold_data = []
 
         for i, row in enumerate(data):
-            gold_row = {sk:i}
+            gold_row = {sk: i+1}
             for key, value in remmaped_columns.items():
-                if value in columns: # if it goes to dimension
+                if value in columns:  # if it goes to dimension
                     gold_row[value] = row[key]
             gold_data.append(gold_row)
-                
-        
 
-        write_csv(path,columns,gold_data)
-    
+        write_csv(path, columns, gold_data)
+
     else:
-        print("Update")    
+        print("Update")
+
+
+def get_most_recent_row(source, strong_key: str = "company_name"):
+
+    shown_values = {}
+
+    deduplicated_rows = []
+
+    for row in source:
+        if row[strong_key] in shown_values:
+            shown_values[row[strong_key]] = max(
+                row["ingested_at"], shown_values[row[strong_key]]
+            )
+        else:
+            shown_values[row[strong_key]] = row["ingested_at"]
+
+    for key, value in shown_values.items():
+        for row in source:
+            if row[strong_key] == key and row["ingested_at"] == value:
+                deduplicated_rows.append(row)
+                break
+    return deduplicated_rows

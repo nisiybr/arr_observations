@@ -1,14 +1,12 @@
-from src.utils.file_handler import read_json, write_csv
-from src.utils.data_transformation import explode_json, get_company_size, summarize_category
+from src.utils.file_handler import read_csv, write_csv
+from src.utils.data_transformation import get_company_size, summarize_category,get_most_recent_row
 
 
-if __name__ == "__main__":
-    source_path = "E:\\Git\\yipitdata\\assets\\landing\\company_metadata.json"
+def process():
+    source_path = "E:\\Git\\yipitdata\\assets\\bronze\\company.csv"
     target_path = "E:\\Git\\yipitdata\\assets\\silver\\company.csv"
 
-    result = read_json(source_path)
-    rows = explode_json(result)
-
+    rows = read_csv(source_path)
 
     for row in rows:
         try:
@@ -33,6 +31,12 @@ if __name__ == "__main__":
         "original_industry",
         "is_public",
         "stock_ticker",
+        "ingested_at",
     ]
 
-    write_csv(path=target_path,columns=columns,data=rows)
+    deduplicated_rows = get_most_recent_row(source=rows,strong_key="company_name")
+
+    write_csv(path=target_path,columns=columns,data=deduplicated_rows)
+
+if __name__ == "__main__":
+    process()

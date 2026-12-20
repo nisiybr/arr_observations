@@ -4,17 +4,33 @@ import os
 
 
 def read_csv(path, encoding="UTF-8", delimiter=","):
-    with open(path, encoding=encoding) as csvfile:
-        reader = csv.DictReader(csvfile, delimiter=delimiter)
-        rows = list(reader)
+    try:
+        with open(path, encoding=encoding, newline="") as csvfile:
+            reader = csv.DictReader(csvfile, delimiter=delimiter)
+            return list(reader)
 
-    return rows
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(f"File does not exist: {path}") from exc
 
 
-def write_csv(path,columns,data):
-    with open(path, mode = "w", newline="", encoding = "UTF-8") as csvfile:
-        writer = csv.DictWriter(csvfile,fieldnames=columns)
-        writer.writeheader()
+def write_csv(path, columns, data, mode="overwrite"):
+    modes = {"overwrite": "w", "append": "a"}
+
+    if mode.lower() not in modes:
+        raise ValueError("Mode must be 'overwrite' or 'append'")
+
+    write_header = (
+        mode.lower() == "overwrite"
+        or not os.path.exists(path)
+        or os.path.getsize(path) == 0
+    )
+
+    with open(path, mode=modes[mode.lower()], newline="", encoding="utf-8") as csvfile:
+        writer = csv.DictWriter(csvfile, fieldnames=columns,extrasaction="ignore")
+
+        if write_header:
+            writer.writeheader()
+
         writer.writerows(data)
 
 

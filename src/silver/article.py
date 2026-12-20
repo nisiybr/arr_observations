@@ -1,16 +1,18 @@
 from src.utils.data_transformation import (
+    cast_string_to_integer,
     convert_currency,
     get_clean_money_value,
     get_company_age_at_published_date,
     get_company_name_from_aliases,
     get_currency_type,
+    get_most_recent_row,
     parse_date_string,
     summarize_category,
 )
 from src.utils.file_handler import read_csv, write_csv
 
 
-def write_silver():
+def write_silver(target_path,result):
     columns = [
         "article_id",
         "title",
@@ -21,7 +23,7 @@ def write_silver():
         "company_age",
         "company_headquarters",
         "company_employee_count",
-        "company_company_size_category",
+        "company_size_category",
         "company_industry",
         "company_original_industry",
         "company_is_public",
@@ -42,6 +44,7 @@ def write_silver():
         "conversion_rate_to_usd",
         "original_published_date",
         "original_category",
+        "ingested_at",
     ]
     write_csv(path=target_path, columns=columns, data=result)
 
@@ -88,7 +91,7 @@ def lookup_company_name(company_name: str):
         if len(company_name_found) > 0:
             return company_name_found[0], True
         else:
-            return company_name, False
+            return company_name_for_lookup, False
 
 
 def get_company_metadata(company_name: str):
@@ -125,9 +128,9 @@ def get_company_metadata(company_name: str):
             "stock_ticker": not_found,
         }
 
+def process():
 
-if __name__ == "__main__":
-    source_path = "E:\\Git\\yipitdata\\assets\\landing\\tech_news.csv"
+    source_path = "E:\\Git\\yipitdata\\assets\\bronze\\article.csv"
     target_path = "E:\\Git\\yipitdata\\assets\\silver\\article.csv"
 
     result = read_csv(source_path)
@@ -155,6 +158,8 @@ if __name__ == "__main__":
         row["original_category"] = row["category"]
         row["category"] = summarize_category(row["original_category"])
 
+        row["word_count"] = cast_string_to_integer(row["word_count"])
+
         row["original_company_name"] = row["company_name"]
         company_name_lookup, is_company_found = lookup_company_name(row["company_name"])
         row["company_name"] = company_name_lookup
@@ -164,7 +169,7 @@ if __name__ == "__main__":
         row["company_founded_year"] = company_metadata["founded_year"]
         row["company_headquarters"] = company_metadata["headquarters"]
         row["company_employee_count"] = company_metadata["employee_count"]
-        row["company_company_size_category"] = company_metadata["company_size_category"]
+        row["company_size_category"] = company_metadata["company_size_category"]
         row["company_industry"] = company_metadata["industry"]
         row["company_original_industry"] = company_metadata["original_industry"]
         row["company_is_public"] = company_metadata["is_public"]
@@ -172,8 +177,9 @@ if __name__ == "__main__":
 
         row["company_age"] = get_company_age_at_published_date(row["company_founded_year"],row["published_date_year"])
 
-    print()
+    deduplicated_rows = get_most_recent_row(source=result,strong_key="article_id")
+    write_silver(target_path,deduplicated_rows)
 
-    write_silver()
 
-    # result_enriched = join_company_metadata(result)
+if __name__ == "__main__":
+    process()
