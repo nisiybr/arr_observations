@@ -120,7 +120,7 @@ def summarize_category(
     "AI_ML",
     "SECURITY",
     "CLOUD",
-]:  
+]:
 
     category_name = category_name.upper().strip()
     categories = {
@@ -149,11 +149,9 @@ def summarize_category(
     except Exception as e:
         print(e)
         return
-    
-    
-    
-    
-def explode_json(json_dict:dict):    
+
+
+def explode_json(json_dict: dict):
 
     rows = []
     for key, value in json_dict.items():
@@ -161,9 +159,22 @@ def explode_json(json_dict:dict):
         rows.append(value)
 
     return rows
-        
 
-    
-        
-    
-    
+
+def get_company_size(employee_count):
+
+    if employee_count < 0:
+        raise ValueError("employee_count cannot be negative")
+
+    if employee_count < 10_000:
+        company_size = "small"
+    elif employee_count < 30_000:
+        company_size = "medium"
+    elif employee_count >= 30_000:
+        company_size = "large"
+
+    return company_size
+
+
+def get_company_age_at_published_date(year_founded: int, published_year: int) -> int:
+    return int(published_year - year_founded)

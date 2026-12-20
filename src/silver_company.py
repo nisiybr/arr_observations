@@ -1,10 +1,36 @@
-from src.utils.file_handler import read_json
-from src.utils.data_transformation import explode_json
+from src.utils.file_handler import read_json, write_csv
+from src.utils.data_transformation import explode_json, get_company_size, summarize_category
 
 
 if __name__ == "__main__":
-    path = "E:\\Git\\yipitdata\\assets\\landing\\company_metadata.json"
+    source_path = "E:\\Git\\yipitdata\\assets\\landing\\company_metadata.json"
+    target_path = "E:\\Git\\yipitdata\\assets\\silver\\company.csv"
 
-    result = read_json(path)
+    result = read_json(source_path)
+    rows = explode_json(result)
 
-    print(explode_json(result))
+
+    for row in rows:
+        try:
+            row['company_size_category'] = get_company_size(row['employee_count'])
+        except Exception as e:
+            print(e)
+            row['company_size_category'] = 'NOT INFORMED'
+
+        row['original_industry'] = row['industry']
+        row['industry'] = summarize_category(row['original_industry'])
+
+    columns = [
+        "company_name",
+        "founded_year",
+        "headquarters",
+        "employee_count",
+        "company_size_category",
+        "industry",
+        "original_industry",
+        "is_public",
+        "stock_ticker",
+    ]
+
+    write_csv(path=target_path,columns=columns,data=rows)
+

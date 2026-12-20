@@ -5,12 +5,13 @@ from src.utils.data_transformation import (
     parse_date_string,
     summarize_category,
 )
-from src.utils.file_handler import read_csv
+from src.utils.file_handler import read_csv, write_csv
 
 if __name__ == "__main__":
-    news_path = "E:\\Git\\yipitdata\\assets\\landing\\tech_news.csv"
+    source_path = "E:\\Git\\yipitdata\\assets\\landing\\tech_news.csv"
+    target_path = "E:\\Git\\yipitdata\\assets\\silver\\article.csv"
 
-    result = read_csv(news_path)
+    result = read_csv(source_path)
 
     for row in result:
         revenue_cleaned, is_range_mid_point = get_clean_money_value(row["revenue"])
@@ -34,24 +35,24 @@ if __name__ == "__main__":
         row['original_category'] = row['category']
         row['category'] = summarize_category(row['original_category'])
 
-
-        print(row['category'], row['original_category'], sep="...")
-
-
-
-
-    # print(result)
-
-    # print(row['revenue'], get_currency_type(row,'revenue'), sep=" ... ")
-    # print(get_clean_money_value("$57,950.0M - $64050.0M")[0])
-    # print(get_clean_money_value("$57,950.0M")[0])
-
-
-# identify ranges
-
-# Isolate values
-# remove commas
-# Identify magnitude (million, billion, trillion, none)
-# M / million
-# B / billion
-# T / trillion
+    columns = [
+        'article_id',
+        'title',
+        'company_name',
+        'published_date',
+        'category',
+        'revenue',
+        'summary',
+        'url',
+        'author',
+        'word_count',
+        'revenue_raw',
+        'revenue_cleaned',
+        'is_range_mid_point',
+        'original_currency',
+        'revenue_in_usd',
+        'conversion_rate_to_usd',
+        'original_published_date',
+        'original_category',
+    ]
+    write_csv(path=target_path,columns=columns,data=result)
