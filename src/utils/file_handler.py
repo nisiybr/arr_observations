@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 
 
 def read_csv(path, encoding="UTF-8", delimiter=","):
@@ -22,3 +23,6 @@ def read_json(path):
         data = json.load(file)
 
     return data
+
+def check_path_exists(path):
+    return os.path.exists(path)

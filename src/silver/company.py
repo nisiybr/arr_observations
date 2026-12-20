@@ -18,7 +18,10 @@ if __name__ == "__main__":
             row['company_size_category'] = 'NOT INFORMED'
 
         row['original_industry'] = row['industry']
+        row['company_name'] = row['company_name'].upper()
         row['industry'] = summarize_category(row['original_industry'])
+
+        row['stock_ticker'] = 'NOT INFORMED' if row['stock_ticker'] == "" or row['stock_ticker'] == None else row['stock_ticker'].upper()
 
     columns = [
         "company_name",
@@ -33,4 +36,3 @@ if __name__ == "__main__":
     ]
 
     write_csv(path=target_path,columns=columns,data=rows)
-

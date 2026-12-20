@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Literal
-
+from src.utils.file_handler import check_path_exists, write_csv
 
 def get_currency_type(object: dict, attribute_name: str):
 
@@ -110,7 +110,6 @@ def parse_date_string(date_string: str) -> datetime:
             # print(e)
             return datetime.strptime(date_string, "%d-%m-%Y")
 
-
 def summarize_category(
     category_name: str,
 ) -> Literal[
@@ -175,6 +174,47 @@ def get_company_size(employee_count):
 
     return company_size
 
+def get_company_name_from_aliases(company_name:str):
+    try:
+        company_aliases = {
+            "THE BORING COMPANY / SPACEX": "SPACEX",
+            "PALANTIR TECHNOLOGIES": "PALANTIR",
+            "AWS": "AMAZON WEB SERVICES",
+            "MICROSOFT AZURE": "MICROSOFT",
+            "AZURE": "MICROSOFT",
+            "DEEPMIND": "GOOGLE DEEPMIND",
+            "FACEBOOK AI RESEARCH": "META",
+            "META AI RESEARCH": "META",
+        }
+
+        return company_aliases[company_name]
+    except KeyError as e:
+        print(f"{__name__}: Value {e} not found in aliases")
+        return company_name
 
 def get_company_age_at_published_date(year_founded: int, published_year: int) -> int:
-    return int(published_year - year_founded)
+    if year_founded and published_year:
+        return int(int(published_year) - int(year_founded))
+    else:
+        return 
+
+def process_dimension(path,data,columns,remmaped_columns,sk,overwrite=False):
+    
+    if not(check_path_exists(path)) or overwrite:
+        print("Create")
+        
+        gold_data = []
+
+        for i, row in enumerate(data):
+            gold_row = {sk:i}
+            for key, value in remmaped_columns.items():
+                if value in columns: # if it goes to dimension
+                    gold_row[value] = row[key]
+            gold_data.append(gold_row)
+                
+        
+
+        write_csv(path,columns,gold_data)
+    
+    else:
+        print("Update")    
