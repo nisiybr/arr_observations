@@ -1,3 +1,5 @@
+
+
 # Clone repo
 ```bash
 git clone https://github.com/nisiybr/arr_observations.git
@@ -39,3 +41,10 @@ coverage run --source=src -m unittest discover
 ```bash
 coverage html
 ```
+
+# System Requirements
+
+- **OS:** Windows, Linux, or macOS
+- **Python:** 3.12 (recommended)
+- **RAM:** 4 GB or more recommended
+- **Architecture:** 64-bit
