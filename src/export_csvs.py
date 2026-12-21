@@ -1,10 +1,13 @@
 import duckdb
 from pathlib import Path
+import os
 
 def process():
 
     PROJECT_ROOT = Path(__file__).resolve().parents[1]
     output_path = PROJECT_ROOT / "database" / "export" / "ai_articles_enriched.csv"
+    directory = Path(output_path).parent
+    os.makedirs(directory,exist_ok=True)
 
     with duckdb.connect("arr_observation.duckdb") as conn:
         conn.execute(f"""

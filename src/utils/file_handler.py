@@ -2,6 +2,7 @@ import csv
 import json
 import os
 import logging
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +18,8 @@ def read_csv(path, encoding="UTF-8", delimiter=","):
 
 
 def write_csv(path, columns, data, mode="overwrite"):
+    directory = Path(path).parent
+    os.makedirs(directory,exist_ok=True)
     modes = {"overwrite": "w", "append": "a"}
 
     if mode.lower() not in modes:
