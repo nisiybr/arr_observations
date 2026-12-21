@@ -15,6 +15,8 @@ def process():
         "IS_PUBLIC",
         "INDUSTRY_NAME",
         "STOCK_TICKER",
+        "_INSERTED_AT",
+        "_UPDATED_AT",
     ]
 
     remmaped_columns = {
@@ -48,8 +50,9 @@ def process():
         columns=columns,
         remmaped_columns=remmaped_columns,
         sk="SK_DIM_COMPANY",
+        natural_key = "COMPANY_NAME",
         data=data,
-        overwrite=True,
+        overwrite=False,
     )
 
 if __name__ == "__main__":

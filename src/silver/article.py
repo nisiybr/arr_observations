@@ -50,6 +50,7 @@ def write_silver(target_path,result):
 
 
 def get_company_data():
+    
     company_path = "E:\\Git\\yipitdata\\assets\\silver\\company.csv"
     return read_csv(company_path)
 

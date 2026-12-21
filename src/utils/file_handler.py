@@ -10,7 +10,8 @@ def read_csv(path, encoding="UTF-8", delimiter=","):
             return list(reader)
 
     except FileNotFoundError as exc:
-        raise FileNotFoundError(f"File does not exist: {path}") from exc
+        print(f"File does not exist: {path}")
+        return []
 
 
 def write_csv(path, columns, data, mode="overwrite"):

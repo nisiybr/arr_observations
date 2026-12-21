@@ -1,5 +1,6 @@
 from src.utils.file_handler import read_csv, write_csv
 from src.utils.data_transformation import cast_string_to_integer
+from datetime import datetime
 
 def process():
     arr_path = "E:\\Git\\yipitdata\\assets\\silver\\article.csv"
@@ -28,22 +29,22 @@ def process():
         
         
         # lookup dimension
-        for date_row in dim_date:
-            found_date = False
+        found_date = False
+        for date_row in dim_date:            
             if arr_row["published_date"] == date_row["DAT_DATETIME"]:
                 fact_row["SK_DIM_DATE"] = date_row["SK_DIM_DATE"]
                 found_date = True
                 break
-
+        
+        found_article = False
         for article_row in dim_article:
-            found_article = False
             if arr_row["article_id"] == article_row["ARTICLE_CODE"]:
                 fact_row["SK_DIM_ARTICLE"] = article_row["SK_DIM_ARTICLE"]
                 found_article = True
                 break
 
-        for company_row in dim_company:
-            found_company = False
+        found_company = False
+        for company_row in dim_company:            
             if arr_row["company_name"] == company_row["COMPANY_NAME"]:
                 fact_row["SK_DIM_COMPANY"] = company_row["SK_DIM_COMPANY"]
                 found_company = True
@@ -56,6 +57,7 @@ def process():
         if found_company == False:
             fact_row["SK_DIM_COMPANY"] = -1
 
+        fact_row['_INSERTED_AT'] = datetime.now()
         fact_rows.append(fact_row)
 
     columns = [
@@ -65,6 +67,7 @@ def process():
         "COMPANY_NAME",
         "COMPANY_AGE",
         "VL_ARR_USD",
+        "_INSERTED_AT",
     ]
 
     write_csv(fact_arr_path, columns, fact_rows)

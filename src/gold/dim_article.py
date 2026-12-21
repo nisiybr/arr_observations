@@ -23,6 +23,8 @@ def process():
         "ORIGINAL_CURRENCY",
         "REVENUE_RAW",
         "IS_RANGE_MIDPOINT",
+        "_INSERTED_AT",
+        "_UPDATED_AT",
     ]
 
     remmaped_columns = {
@@ -51,8 +53,9 @@ def process():
         columns=columns,
         remmaped_columns=remmaped_columns,
         sk="SK_DIM_ARTICLE",
+        natural_key="ARTICLE_CODE",
         data=data,
-        overwrite=True,
+        overwrite=False,
     )
 
 if __name__ == "__main__":

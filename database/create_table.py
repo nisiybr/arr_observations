@@ -30,7 +30,8 @@ def process():
                 SK_DIM_COMPANY INTEGER,
                 COMPANY_NAME VARCHAR,
                 COMPANY_AGE INTEGER,
-                VL_ARR_USD LONG
+                VL_ARR_USD LONG,
+                _INSERTED_AT DATETIME
                 )
         """)
 
@@ -44,7 +45,9 @@ def process():
                 COMPANY_SIZE_CATEGORY VARCHAR,
                 IS_PUBLIC             BOOLEAN,
                 INDUSTRY_NAME         VARCHAR,
-                STOCK_TICKER          VARCHAR
+                STOCK_TICKER          VARCHAR,
+                _INSERTED_AT          DATETIME,
+                _UPDATED_AT           DATETIME
             )
         """)
 
@@ -67,7 +70,9 @@ def process():
             WORD_COUNT              INTEGER,
             ORIGINAL_CURRENCY       VARCHAR,
             REVENUE_RAW             VARCHAR,
-            IS_RANGE_MIDPOINT       BOOLEAN
+            IS_RANGE_MIDPOINT       BOOLEAN,
+            _INSERTED_AT            DATETIME,
+            _UPDATED_AT             DATETIME
         );
         """)
 
