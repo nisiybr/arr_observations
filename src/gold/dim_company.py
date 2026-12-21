@@ -32,19 +32,6 @@ def process():
 
     data = read_csv(silver_path)
 
-    NOT_FOUND_VALUE = 'NOT FOUND'
-    NOT_FOUND_ROW = {        
-        "company_name": NOT_FOUND_VALUE,
-        "founded_year": None,
-        "headquarters": NOT_FOUND_VALUE,
-        "employee_count": 0,
-        "company_size_category": NOT_FOUND_VALUE,
-        "is_public": False,
-        "industry": NOT_FOUND_VALUE,
-        "stock_ticker": NOT_FOUND_VALUE,
-    }
-    data.append(NOT_FOUND_ROW)
-
     process_dimension(
         path=dimension_path,
         columns=columns,

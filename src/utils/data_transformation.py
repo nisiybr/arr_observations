@@ -90,14 +90,6 @@ def convert_currency(
     else:
         return None, None
 
-    # "$1.470B",1470000000
-    # "$1,470 million",1470000000
-    # "$1950.0 million",1950000000
-    # "$1.077B", 1077000000
-    # "$602.0M", 602000000
-    # "", None
-
-
 def parse_date_string(date_string: str) -> datetime:
     mask = ""
     if "T" in date_string:
