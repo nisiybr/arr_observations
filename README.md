@@ -48,3 +48,41 @@ coverage html
 - **Python:** 3.12 (recommended)
 - **RAM:** 4 GB or more recommended
 - **Architecture:** 64-bit
+
+# Example Queries
+
+## Latest Quarter ARR View
+```sql
+select
+dc.COMPANY_NAME
+,dd.YEAR
+,dd.QUARTER
+,dd.DAT_DATE
+,fa.VL_ARR_USD
+from gold.fact_arr fa 
+inner join gold.dim_date dd using (SK_DIM_DATE)
+inner join gold.dim_company dc using (SK_DIM_COMPANY)
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY dc.COMPANY_NAME, dd."YEAR", dd."QUARTER"
+    ORDER BY dd.DAT_DATE DESC
+) = 1
+order by COMPANY_NAME, YEAR, QUARTER;
+```
+
+## Latest ARR View
+```sql
+select
+dc.COMPANY_NAME
+,dd.YEAR
+,dd.QUARTER
+,dd.DAT_DATE
+,fa.VL_ARR_USD
+from gold.fact_arr fa 
+inner join gold.dim_date dd using (SK_DIM_DATE)
+inner join gold.dim_company dc using (SK_DIM_COMPANY)
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY dc.COMPANY_NAME
+    ORDER BY dd.DAT_DATE DESC
+) = 1
+order by COMPANY_NAME, YEAR, QUARTER, DAT_DATE;
+```
