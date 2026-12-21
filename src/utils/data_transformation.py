@@ -1,6 +1,9 @@
 from datetime import datetime
 from typing import Literal
 from src.utils.file_handler import check_path_exists, read_csv, write_csv
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_currency_type(object: dict, attribute_name: str):
@@ -21,9 +24,8 @@ def cast_string_to_integer(field: str):
 
     try:
         return int(field.replace(".0", ""))
-    except Exception as e:
-        print(f"Erro ao tentar converter para inteiro: {e}")
-        return None
+    except (ValueError, TypeError, AttributeError) as e:
+        raise ValueError(e)
 
 
 def get_multiplier(money_string: str):
@@ -164,8 +166,16 @@ def explode_json(json_dict: dict):
 
 
 def get_company_size(employee_count):
-
-    employee_count = cast_string_to_integer(employee_count)
+    try:
+        employee_count = cast_string_to_integer(employee_count)
+    except ValueError as e:
+        logger.warning(
+            "Erro ao converter %r para inteiro: %s",
+            employee_count, e,
+            stacklevel=1
+        )
+        employee_count = None
+        
 
     if employee_count < 0:
         raise ValueError("employee_count cannot be negative")
@@ -195,7 +205,7 @@ def get_company_name_from_aliases(company_name: str):
 
         return company_aliases[company_name]
     except KeyError as e:
-        print(f"{__name__}: Value {e} not found in aliases")
+        logger.warning(f"Company name {e} not found in aliases... trying to fuzzy lookup")
         return company_name
 
 
@@ -207,17 +217,20 @@ def get_company_age_at_published_date(year_founded: int, published_year: int) ->
 
 
 def process_dimension(path, data, columns, remmaped_columns, sk, natural_key=None, overwrite=False):
-    print(f"path: {path}")
-    print(f"columns: {columns}")
-    print(f"remmaped_columns: {remmaped_columns}")
-    print(f"sk: {sk}")
-    print(f"overwrite: {overwrite}")
+
+    process_information = f"path: {path}\n"
+    process_information += f"columns: {columns}\n"
+    process_information += f"remmaped_columns: {remmaped_columns}\n"
+    process_information += f"sk: {sk}\n"
+    process_information += f"overwrite: {overwrite}\n"
+    logger.info(f"Processing dimension with attributes: \n{process_information}")
+
 
     gold_data = []
     processing_time = datetime.now()
 
     if not (check_path_exists(path)) or overwrite:
-        print("Create")
+        logger.info("Mode: Create dimension")
 
         for i, row in enumerate(data):
             gold_row = {sk: i+1}
@@ -234,7 +247,7 @@ def process_dimension(path, data, columns, remmaped_columns, sk, natural_key=Non
     else:
         if not(natural_key):
             raise ValueError("You must pass natural key when updating an dimension")
-        print("Update")
+        logger.info("Mode: Updating dimension")
 
         # If data exist in dimension, then update. If its new, then insert
         target = read_csv(path) # consider we have just 1 Natural Key in table

@@ -1,13 +1,18 @@
 from src.utils.file_handler import read_csv, write_csv
 from src.utils.data_transformation import cast_string_to_integer
 from datetime import datetime
+import logging
+from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 def process():
-    arr_path = "E:\\Git\\yipitdata\\assets\\silver\\article.csv"
-    dim_date_path = "E:\\Git\\yipitdata\\assets\\gold\\dim_date.csv"
-    dim_article_path = "E:\\Git\\yipitdata\\assets\\gold\\dim_article.csv"
-    dim_company_path = "E:\\Git\\yipitdata\\assets\\gold\\dim_company.csv"
-    fact_arr_path = "E:\\Git\\yipitdata\\assets\\gold\\fact_arr.csv"
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    arr_path = PROJECT_ROOT / "assets" / "silver" / "article.csv"
+    dim_date_path = PROJECT_ROOT / "assets" / "gold" / "dim_date.csv"
+    dim_article_path = PROJECT_ROOT / "assets" / "gold" / "dim_article.csv"
+    dim_company_path = PROJECT_ROOT / "assets" / "gold" / "dim_company.csv"
+    fact_arr_path = PROJECT_ROOT / "assets" / "gold" / "fact_arr.csv"
 
     arr = read_csv(arr_path)
     dim_date = read_csv(dim_date_path)
@@ -16,9 +21,20 @@ def process():
 
     fact_rows = []
     for arr_row in arr:
-        if not(cast_string_to_integer(arr_row["revenue"])):
+        try:
+            revenue = cast_string_to_integer(arr_row["revenue"])
+        except ValueError as e:
+            logger.warning(
+                "Erro ao converter %r para inteiro: %s",
+                arr_row["revenue"], e,
+            )
+            revenue = None
+
+        if not(revenue):
             continue
+
             
+
 
         fact_row = {}
 

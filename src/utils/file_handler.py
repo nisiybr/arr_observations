@@ -1,7 +1,9 @@
 import csv
 import json
 import os
+import logging
 
+logger = logging.getLogger(__name__)
 
 def read_csv(path, encoding="UTF-8", delimiter=","):
     try:
@@ -10,7 +12,7 @@ def read_csv(path, encoding="UTF-8", delimiter=","):
             return list(reader)
 
     except FileNotFoundError as exc:
-        print(f"File does not exist: {path}")
+        logger.error(f"File does not exist: {path}")
         return []
 
 

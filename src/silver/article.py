@@ -1,3 +1,4 @@
+import logging
 from src.utils.data_transformation import (
     cast_string_to_integer,
     convert_currency,
@@ -10,7 +11,10 @@ from src.utils.data_transformation import (
     summarize_category,
 )
 from src.utils.file_handler import read_csv, write_csv
+from pathlib import Path
 
+
+logger = logging.getLogger(__name__)
 
 def write_silver(target_path,result):
     columns = [
@@ -50,8 +54,10 @@ def write_silver(target_path,result):
 
 
 def get_company_data():
+
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
     
-    company_path = "E:\\Git\\yipitdata\\assets\\silver\\company.csv"
+    company_path = PROJECT_ROOT / "assets" / "silver" / "company.csv"
     return read_csv(company_path)
 
 
@@ -67,13 +73,12 @@ def lookup_company_name(company_name: str):
 
     distinct_company_names = get_company_names()
     company_name_for_lookup = company_name.upper()
-
+    
     for lookup_company in distinct_company_names:
         found = False
-        if company_name_for_lookup == lookup_company:
-            print(company_name_for_lookup)
+        if company_name_for_lookup == lookup_company:            
             found = True
-            continue
+            break
 
     if found:
         return company_name_for_lookup, True
@@ -92,6 +97,7 @@ def lookup_company_name(company_name: str):
         if len(company_name_found) > 0:
             return company_name_found[0], True
         else:
+            logger.error(f"Company Name {company_name_for_lookup} don't have a match with company metadata")
             return company_name_for_lookup, False
 
 
@@ -131,8 +137,9 @@ def get_company_metadata(company_name: str):
 
 def process():
 
-    source_path = "E:\\Git\\yipitdata\\assets\\bronze\\article.csv"
-    target_path = "E:\\Git\\yipitdata\\assets\\silver\\article.csv"
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    source_path = PROJECT_ROOT / "assets" / "bronze" / "article.csv"
+    target_path = PROJECT_ROOT / "assets" / "silver" / "article.csv"
 
     result = read_csv(source_path)
 
@@ -159,7 +166,15 @@ def process():
         row["original_category"] = row["category"]
         row["category"] = summarize_category(row["original_category"])
 
-        row["word_count"] = cast_string_to_integer(row["word_count"])
+        try:
+            row["word_count"] = cast_string_to_integer(row["word_count"])
+        except ValueError as e:
+            logger.warning(
+                "Erro ao converter %r para inteiro: %s",
+                row["word_count"], e,
+            )
+            row["word_count"] = None
+
 
         row["original_company_name"] = row["company_name"]
         company_name_lookup, is_company_found = lookup_company_name(row["company_name"])

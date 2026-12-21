@@ -1,10 +1,12 @@
 from src.utils.file_handler import read_csv, write_csv
 from src.utils.data_transformation import get_company_size, summarize_category,get_most_recent_row
+from pathlib import Path
 
 
 def process():
-    source_path = "E:\\Git\\yipitdata\\assets\\bronze\\company.csv"
-    target_path = "E:\\Git\\yipitdata\\assets\\silver\\company.csv"
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    source_path = PROJECT_ROOT / "assets" / "bronze" / "company.csv"
+    target_path = PROJECT_ROOT / "assets" / "silver" / "company.csv"
 
     rows = read_csv(source_path)
 

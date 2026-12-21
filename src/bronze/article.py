@@ -2,17 +2,19 @@ import uuid
 import os
 from datetime import datetime
 from src.utils.file_handler import read_csv, write_csv
+import logging
+from pathlib import Path
 
-
+logger = logging.getLogger(__name__)
 def process():
-
-    source_path = "E:\\Git\\yipitdata\\assets\\landing\\tech_news.csv"
-
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    source_path = PROJECT_ROOT / "assets" / "landing" / "tech_news.csv"
+    
     try:
         data = read_csv(source_path)
     except FileNotFoundError:
         data = []
-        print(f"File not found: {source_path}")
+        logger.warning(f"File not found: {source_path}")
 
 
     id = uuid.uuid4()
@@ -27,9 +29,9 @@ def process():
         row["source_date"] = datetime.fromtimestamp(os.path.getctime(source_path))
         row["ingested_at"] = date_now
 
-    target_path = "E:\\Git\\yipitdata\\assets\\bronze\\article.csv"
-    folder_processed = f"E:\\Git\\yipitdata\\assets\\processed\\{date_now_str}\\"
-    processed_path = f"{folder_processed}{id}_{source_file_name}"
+    target_path = PROJECT_ROOT / "assets" / "bronze" / "article.csv"
+    folder_processed = PROJECT_ROOT / "assets" / "processed" / date_now_str
+    processed_path = folder_processed / f"{id}_{source_file_name}"
 
 
     if len(data) > 0:

@@ -1,9 +1,14 @@
 from src.utils.data_transformation import process_dimension
 from src.utils.file_handler import read_csv
+from pathlib import Path
 
 def process():
-    silver_path = "E:\\Git\\yipitdata\\assets\\silver\\article.csv"
-    dimension_path = "E:\\Git\\yipitdata\\assets\\gold\\dim_article.csv"
+
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    print(PROJECT_ROOT)
+
+    silver_path = PROJECT_ROOT / "assets" / "silver"  / "article.csv"
+    dimension_path = PROJECT_ROOT / "assets" / "gold"  / "dim_article.csv"
 
     columns = [
         "SK_DIM_ARTICLE",

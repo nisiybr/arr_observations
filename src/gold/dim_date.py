@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta
 from src.utils.file_handler import write_csv
+from pathlib import Path
+
 
 
 def get_quarter(month: int):
@@ -24,6 +26,10 @@ def get_semester(month: int):
         return None
 
 def process():
+
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    print(PROJECT_ROOT)
+
     start = datetime(2020, 1, 1)
     end = datetime(2027, 1, 1)
 
@@ -47,7 +53,7 @@ def process():
         )
         date = date + timedelta(days=1)
 
-    path_dim_date = "E:\\Git\\yipitdata\\assets\\gold\\dim_date.csv"
+    path_dim_date = PROJECT_ROOT / "assets" / "gold"  / "dim_date.csv"
     columns = [
         "SK_DIM_DATE",
         "DAT_DATE",
