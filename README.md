@@ -1,6 +1,6 @@
 # Clone repo
 ```bash
-git clone https://github.com/nisiybr/yipitdata.git
+git clone https://github.com/nisiybr/arr_observations.git
 ```
 
 # Create python virtual environment
