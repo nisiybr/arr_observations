@@ -4,7 +4,6 @@ from pathlib import Path
 
 def process():
     PROJECT_ROOT = Path(__file__).resolve().parents[1]
-    print(PROJECT_ROOT)
     dim_date_path = PROJECT_ROOT / "assets" / "gold" / "dim_date.csv"
     dim_article_path = PROJECT_ROOT / "assets" / "gold" / "dim_article.csv"
     dim_company_path = PROJECT_ROOT / "assets" / "gold" / "dim_company.csv"

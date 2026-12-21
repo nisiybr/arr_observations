@@ -9,7 +9,6 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 def process():
     PROJECT_ROOT = Path(__file__).resolve().parents[2]
-    print(PROJECT_ROOT)
     source_path = PROJECT_ROOT / "assets" / "landing" / "company_metadata.json"
     target_path = PROJECT_ROOT / "assets" / "bronze" / "company.csv"
 

@@ -28,7 +28,6 @@ def get_semester(month: int):
 def process():
 
     PROJECT_ROOT = Path(__file__).resolve().parents[2]
-    print(PROJECT_ROOT)
 
     start = datetime(2020, 1, 1)
     end = datetime(2027, 1, 1)
