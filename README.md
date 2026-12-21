@@ -26,7 +26,25 @@ pip install -r requirements.txt
 py -m src.main
 ```
 
+# Search for similar articles
+Run the pipeline first to generate the article embeddings. Then query them from
+the command line:
+
+```bash
+py -m src.utils.cosine_similarity_search "AI-powered customer support" --top-k 5
+```
+
+The result is a JSON list containing each `article_id` and its cosine
+`similarity` score. The function can also be imported:
+
+```python
+from src.utils.cosine_similarity_search import find_similar_articles
+
+results = find_similar_articles("AI-powered customer support", top_k=5)
+```
+
 # Generate required csv outputs
+Be aware to not lock the .duckdb file with other tool like dbeaver or other DBMS
 ```bash
 py -m src.export_csvs
 ```
@@ -48,6 +66,7 @@ coverage html
 - **Python:** 3.12 (recommended)
 - **RAM:** 4 GB or more recommended
 - **Architecture:** 64-bit
+- **Internet Connection Required?:** Yes, for embedding model download
 
 # Example Queries
 
