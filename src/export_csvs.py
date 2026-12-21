@@ -25,11 +25,13 @@ def process():
                     dc.IS_PUBLIC AS is_public,
                     dc.STOCK_TICKER AS stock_ticker,
                     fa.COMPANY_AGE AS company_age,
-                    dc.COMPANY_SIZE_CATEGORY AS company_size_category
+                    dc.COMPANY_SIZE_CATEGORY AS company_size_category,
+                    dda.embedding as embedding
                 FROM gold.fact_arr fa
                 LEFT JOIN gold.dim_company dc USING (SK_DIM_COMPANY)
                 LEFT JOIN gold.dim_article da USING (SK_DIM_ARTICLE)
                 LEFT JOIN gold.dim_date dd USING (SK_DIM_DATE)
+                LEFT JOIN diamond.article_enriched dda on dda.article_id = da.ARTICLE_CODE
                 WHERE fa.VL_ARR_USD > 50000000
                 AND dd."YEAR" BETWEEN 2022 AND 2024
                 AND (

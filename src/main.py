@@ -10,6 +10,7 @@ from src.gold.dim_company import process as process_dim_company
 from src.gold.dim_date import process as process_dim_date
 from src.gold.fact_arr import process as process_fact_arr
 from database.load_data import process as process_load_data
+from src.diamond.generate_embedding import process as process_diamond
 
 from src.utils.logger import setup_logging
 
@@ -29,4 +30,5 @@ if __name__ == "__main__":
     process_dim_article()
     process_fact_arr()
     process_load_data()
+    process_diamond()
     logger.info("Execução finalizada")
