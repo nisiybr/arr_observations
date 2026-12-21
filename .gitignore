@@ -2,5 +2,9 @@
 .github
 **/__pycache__
 .coverage
-assets/**
+assets/processed/
+assets/bronze/
+assets/silver/
+assets/gold/
+assets/logs/
 .vscode
