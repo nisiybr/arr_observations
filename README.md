@@ -26,25 +26,6 @@ pip install -r requirements.txt
 py -m src.main
 ```
 
-# Search for similar articles
-Run the pipeline first to generate the article embeddings. Then query them from
-the command line:
-
-Fill similar articles in duckDb articles enriched table
-
-```bash
-py -m src.diamond.find_similar
-```
-
-The result is a JSON list containing each `article_id` and its cosine
-`similarity` score. The function can also be imported:
-
-```python
-from src.utils.cosine_similarity_search import find_similar_articles
-
-results = find_similar_articles("AI-powered customer support", top_k=5)
-```
-
 # Generate required csv outputs
 Be aware to not lock the .duckdb file with other tool like dbeaver or other DBMS
 ```bash
@@ -70,7 +51,88 @@ coverage html
 - **Architecture:** 64-bit
 - **Internet Connection Required?:** Yes, for embedding model download
 
-# Example Queries
+
+
+
+# Example of Use and Queries
+
+## Search for similar articles
+Run the pipeline first to generate the article embeddings. Then query them from
+the command line:
+
+Fill similar articles in duckDb articles enriched table
+
+```bash
+py -m src.diamond.find_similar
+```
+
+The result is a JSON list containing each `article_id` and its cosine
+`similarity` score. The function can also be imported:
+
+```python
+from src.utils.cosine_similarity_search import find_similar_articles
+
+results = find_similar_articles("AI-powered customer support", top_k=5)
+```
+
+## Hybrid article search
+
+Run the pipeline first to create `diamond.article_enriched` and its article
+embeddings. The module can be run from the command line with either text or an
+article ID:
+
+```bash
+py -m src.utils.hybrid_search --query-text "AI-powered customer support"
+py -m src.utils.hybrid_search --article-id ART0002
+```
+
+Override the result count and SQL filters with command-line options:
+
+```powershell
+py -m src.utils.hybrid_search `
+  --query-text "AI-powered customer support" `
+  --top-k 10 `
+  --category AI_ML `
+  --start-year 2022 `
+  --end-year 2024 `
+  --min-arr-usd 50000000
+```
+
+In Bash, replace the line-ending backticks with `\`. Run
+`py -m src.utils.hybrid_search --help` to see all options.
+
+The function filters `diamond.article_enriched` in SQL, then combines embedding
+similarity with title/summary token overlap using reciprocal-rank fusion. The
+same search is available from Python:
+
+```python
+from src.utils.hybrid_search import hybrid_search
+
+results = hybrid_search(query_text="AI-powered customer support")
+similar_articles = hybrid_search(article_id="ART0002", top_k=10)
+```
+
+Pass exactly one of `query_text` or `article_id`. Article-ID searches reuse that
+article's embedding and exclude it from the results. The function returns a
+list of dictionaries containing `article_id`, `hybrid_score`,
+`cosine_similarity`, and `lexical_score`.
+
+By default, candidates must match `AI_ML` in either the `category` or
+`industry` column, have a publication date from 2022 through 2024 (inclusive),
+and have `arr_usd >= 50000000`; up to 5 results are returned. The `--category`
+option (or `category` Python argument) sets the value matched against both
+columns. Override these defaults as needed:
+
+```python
+results = hybrid_search(
+    query_text="AI-powered customer support",
+    top_k=10,
+    category="AI_ML",
+    start_year=2022,
+    end_year=2024,
+    min_arr_usd=50_000_000,
+)
+```
 
 ## Latest Quarter ARR View
 ```sql
