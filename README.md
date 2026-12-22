@@ -7,7 +7,7 @@ git clone https://github.com/nisiybr/arr_observations.git
 
 # Create python virtual environment
 ```bash
-python -3.12 -m venv .venv
+python -m venv .venv
 ```
 
 # Activate venv (Windows/Linux)
