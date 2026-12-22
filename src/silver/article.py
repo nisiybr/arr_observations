@@ -48,6 +48,7 @@ def write_silver(target_path,result):
         "conversion_rate_to_usd",
         "original_published_date",
         "original_category",
+        "batch_id",
         "ingested_at",
     ]
     write_csv(path=target_path, columns=columns, data=result)

@@ -33,6 +33,7 @@ def process():
         "original_industry",
         "is_public",
         "stock_ticker",
+        "batch_id",
         "ingested_at",
     ]
 
