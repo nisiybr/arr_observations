@@ -174,8 +174,7 @@ def get_company_size(employee_count):
             employee_count, e,
             stacklevel=1
         )
-        employee_count = None
-        
+        return None
 
     if employee_count < 0:
         raise ValueError("employee_count cannot be negative")

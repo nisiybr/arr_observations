@@ -7,6 +7,17 @@ import logging
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
+
+COMPANY_METADATA_FIELDS = (
+    "founded_year",
+    "headquarters",
+    "employee_count",
+    "industry",
+    "is_public",
+    "stock_ticker",
+)
+
+
 def process():
     PROJECT_ROOT = Path(__file__).resolve().parents[2]
     source_path = PROJECT_ROOT / "assets" / "landing" / "company_metadata.json"
@@ -24,7 +35,7 @@ def process():
     processed_path = folder_processed / f"{id}_{source_file_name}"
 
     try:
-        result = read_json(source_path)
+        result = read_json(source_path, expected_fields=COMPANY_METADATA_FIELDS)
         data = explode_json(result)
     except FileNotFoundError:
         data = []

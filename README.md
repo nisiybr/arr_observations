@@ -27,6 +27,20 @@ pip install -r requirements.txt
 python -m src.main
 ```
 
+# Landing file validation
+
+The landing inputs are checked before bronze ingestion. `assets/landing/tech_news.csv`
+must contain the expected 10 columns (`article_id`, `title`, `company_name`,
+`published_date`, `category`, `revenue`, `summary`, `url`, `author`, and
+`word_count`); each data row must have the same number of values. Column order
+does not matter. Each company record in `assets/landing/company_metadata.json`
+must contain exactly `founded_year`, `headquarters`, `employee_count`,
+`industry`, `is_public`, and `stock_ticker`.
+
+If either file does not match its schema, the pipeline logs an error, moves the
+file to `assets/quarantine` with a unique filename, and raises an exception
+instead of ingesting it. Execution logs are written under `assets/logs`.
+
 # Generate required csv outputs
 Be aware to not lock the .duckdb file with other tool like dbeaver or other DBMS
 ```bash

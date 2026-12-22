@@ -6,12 +6,27 @@ import logging
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
+
+ARTICLE_LANDING_COLUMNS = (
+    "article_id",
+    "title",
+    "company_name",
+    "published_date",
+    "category",
+    "revenue",
+    "summary",
+    "url",
+    "author",
+    "word_count",
+)
+
+
 def process():
     PROJECT_ROOT = Path(__file__).resolve().parents[2]
     source_path = PROJECT_ROOT / "assets" / "landing" / "tech_news.csv"
     
     try:
-        data = read_csv(source_path)
+        data = read_csv(source_path, expected_columns=ARTICLE_LANDING_COLUMNS)
     except FileNotFoundError:
         data = []
         logger.warning(f"File not found: {source_path}")
