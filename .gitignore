@@ -3,6 +3,7 @@
 **/__pycache__
 .coverage
 assets/processed/
+assets/quarantine/
 assets/bronze/
 assets/silver/
 assets/gold/
