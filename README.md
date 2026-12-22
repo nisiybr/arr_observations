@@ -25,6 +25,7 @@ pip install -r requirements.txt
 # Run the pipeline
 This command will:
 - ingest data from landing to bronze (if it gets an error source file will be moved for quarantine folder, else it will be moved to processed folder)
+- process the article and company bronze inputs in parallel; both are attempted, and the pipeline continues only if both succeed
 - read data from bronze folder, apply treatments, enrich data and save it on the silver folder
 - read data from silver folder, and model it in a dimensional model star schema on gold folder
 - read from gold and save on duckdb tables

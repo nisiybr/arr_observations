@@ -1,4 +1,5 @@
 import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from database.create_table import process as process_create_table
 from src.bronze.article import process as process_bronze_article
@@ -18,17 +19,42 @@ setup_logging()
 
 logger = logging.getLogger(__name__)
 
-if __name__ == "__main__":
+
+def _run_process(name, process):
+    logger.info("Starting %s", name)
+    process()
+    logger.info("Finished %s", name)
+
+
+def process_bronze_inputs():
+    processes = (
+        ("process_bronze_article", process_bronze_article),
+        ("process_bronze_company", process_bronze_company),
+    )
+    errors = []
+
+    with ThreadPoolExecutor(max_workers=len(processes)) as executor:
+        futures = {
+            executor.submit(_run_process, name, process): name
+            for name, process in processes
+        }
+        for future in as_completed(futures):
+            try:
+                future.result()
+            except Exception as error:
+                logger.exception("Failed %s", futures[future])
+                errors.append(error)
+
+    if errors:
+        raise errors[0]
+
+
+def main():
     logger.info("Execution started")
     logger.info("Starting process_create_table")
     process_create_table()
     logger.info("Finished process_create_table")
-    logger.info("Starting process_bronze_article")
-    process_bronze_article()
-    logger.info("Finished process_bronze_article")
-    logger.info("Starting process_bronze_company")
-    process_bronze_company()
-    logger.info("Finished process_bronze_company")
+    process_bronze_inputs()
     logger.info("Starting process_silver_company")
     process_silver_company()
     logger.info("Finished process_silver_company")
@@ -54,3 +80,7 @@ if __name__ == "__main__":
     process_diamond()
     logger.info("Finished process_diamond")
     logger.info("Execution finished")
+
+
+if __name__ == "__main__":
+    main()
