@@ -29,6 +29,9 @@ This command will:
 - read data from silver folder, and model it in a dimensional model star schema on gold folder
 - read from gold and save on duckdb tables
 - read from duckdb gold tables and embed data saving it on diamond schema (semantic layer)
+- a log file is generated at: assets\logs
+- a duckDB database is generated at .\arr_observation.duckdb
+
 ```bash
 python -m src.main
 ```
