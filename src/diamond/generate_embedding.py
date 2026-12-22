@@ -21,6 +21,7 @@ def process():
             SELECT
                 ROW_NUMBER() OVER () AS _row_id,
                 da.ARTICLE_CODE AS article_id,
+                CAST(NULL AS VARCHAR[]) AS top_similar_articles,
                 da.ARTICLE_TITLE AS title,
                 fa.COMPANY_NAME AS company_name,
                 da.PUBLISHED_DATE AS published_date,
