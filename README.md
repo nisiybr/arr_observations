@@ -23,12 +23,19 @@ pip install -r requirements.txt
 ```
 
 # Run the pipeline
+This command will:
+- ingest data from landing to bronze (if it gets an error source file will be moved for quarantine folder, else it will be moved to processed folder)
+- read data from bronze folder, apply treatments, enrich data and save it on the silver folder
+- read data from silver folder, and model it in a dimensional model star schema on gold folder
+- read from gold and save on duckdb tables
+- read from duckdb gold tables and embed data saving it on diamond schema (semantic layer)
 ```bash
 python -m src.main
 ```
 
 # Generate required csv outputs
 Be aware to not lock the .duckdb file with other tool like dbeaver or other DBMS
+Files will be generated at: database\export
 ```bash
 python -m src.export_csvs
 ```
