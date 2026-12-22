@@ -30,8 +30,10 @@ py -m src.main
 Run the pipeline first to generate the article embeddings. Then query them from
 the command line:
 
+Fill similar articles in duckDb articles enriched table
+
 ```bash
-py -m src.utils.cosine_similarity_search "AI-powered customer support" --top-k 5
+py -m src.diamond.find_similar
 ```
 
 The result is a JSON list containing each `article_id` and its cosine
