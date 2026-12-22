@@ -7,7 +7,7 @@ git clone https://github.com/nisiybr/arr_observations.git
 
 # Create python virtual environment
 ```bash
-py -3.12 -m venv .venv
+python -3.12 -m venv .venv
 ```
 
 # Activate venv (Windows/Linux)
@@ -23,13 +23,13 @@ pip install -r requirements.txt
 
 # Run the pipeline
 ```bash
-py -m src.main
+python -m src.main
 ```
 
 # Generate required csv outputs
 Be aware to not lock the .duckdb file with other tool like dbeaver or other DBMS
 ```bash
-py -m src.export_csvs
+python -m src.export_csvs
 ```
 
 # Run unit tests
@@ -63,7 +63,7 @@ the command line:
 Fill similar articles in duckDb articles enriched table
 
 ```bash
-py -m src.diamond.find_similar
+python -m src.diamond.find_similar
 ```
 
 The result is a JSON list containing each `article_id` and its cosine
@@ -82,14 +82,14 @@ embeddings. The module can be run from the command line with either text or an
 article ID:
 
 ```bash
-py -m src.utils.hybrid_search --query-text "AI-powered customer support"
-py -m src.utils.hybrid_search --article-id ART0002
+python -m src.utils.hybrid_search --query-text "AI-powered customer support"
+python -m src.utils.hybrid_search --article-id ART0002
 ```
 
 Override the result count and SQL filters with command-line options:
 
 ```powershell
-py -m src.utils.hybrid_search `
+python -m src.utils.hybrid_search `
   --query-text "AI-powered customer support" `
   --top-k 10 `
   --category AI_ML `
@@ -99,7 +99,7 @@ py -m src.utils.hybrid_search `
 ```
 
 In Bash, replace the line-ending backticks with `\`. Run
-`py -m src.utils.hybrid_search --help` to see all options.
+`python -m src.utils.hybrid_search --help` to see all options.
 
 The function filters `diamond.article_enriched` in SQL, then combines embedding
 similarity with title/summary token overlap using reciprocal-rank fusion. The
