@@ -7,6 +7,7 @@ git clone https://github.com/nisiybr/arr_observations.git
 
 # Create python virtual environment
 ```bash
+cd arr_observations
 python -m venv .venv
 ```
 
